@@ -27,9 +27,16 @@ Value *Interpreter::evaluateToken(const TokenExpression *expr) {
     auto token = expr->asToken()->token;
     switch (token.type) {
     case ExpressionTokenType::Identifier:
+        if (token.value == "true") {
+            return new BooleanValue(true);
+        } else if (token.value == "false") {
+            return new BooleanValue(false);
+        }
+
         if (_ctx.globals.count(token.value) != 0) {
             return _ctx.globals[token.value];
         }
+
         return new NullValue();
     case ExpressionTokenType::String:
         return new StringValue(token.value);
