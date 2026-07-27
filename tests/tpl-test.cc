@@ -25,6 +25,7 @@ void CHECK_FAIL(const String &tpl, const String &expectedError) {
 }
 
 TEST_CASE("tpl: parse elements") {
+    CHECK_OK("", "");
     CHECK_OK("<empty></empty>", "<empty></empty>");
     CHECK_OK("<dashes-in-name> </dashes-in-name>", "<dashes-in-name> </dashes-in-name>");
     CHECK_OK("<preserve-space> </preserve-space>", "<preserve-space> </preserve-space>");
@@ -53,6 +54,8 @@ TEST_CASE("tpl: parse elements") {
              "<end-new-line></end-new-line>");
     CHECK_OK("<single-quote attr='foo'></single-quote>",
              "<single-quote attr=\"foo\"></single-quote>");
+    CHECK_OK("<html><hr></html>", "<html><hr></html>");
+    CHECK_OK("<hr>", "<hr>");
 
     CHECK_FAIL("<foo>Bar", "element 'foo' is not closed");
     CHECK_FAIL("<foo attr=1223></foo>", "element attribute value must be quoted");
@@ -121,10 +124,10 @@ TEST_CASE("tpl: <partial /> element") {
     // <partial of="{ 'title': 'bar' }" as="item" />
     // <div>${item.title}</div>
     //
-    // <script>const item = { "title": "bar" };</script><div>bar</div>
+    // <script>let item = { "title": "bar" };</script><div>bar</div>
     CHECK_OK("<partial of=\"{ &quot;title&quot;: &quot;bar&quot; }\" as=\"item\" "
              "/><div>${item.title}</div>",
-             "<script>const item = { \"title\": \"bar\" };</script><div>bar</div>");
+             "<script>let item = { \"title\": \"bar\" };</script><div>bar</div>");
 }
 
 TEST_CASE("tpl: <if /> element") {

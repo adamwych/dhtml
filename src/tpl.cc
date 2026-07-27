@@ -1,6 +1,7 @@
 #include "tpl.hh"
 #include "tpl-printer.hh"
 #include "utils-enc-html.hh"
+#include "utils-html.hh"
 #include "utils.hh"
 
 #include "tel.hh"
@@ -314,9 +315,12 @@ bool TemplateEvaluator::evaluateElementStart() {
         element->parent->children.push_back(element);
     }
 
+    auto isVoid = isVoidTag(*elementName);
     auto isSelfClosing = _c.eat("/>");
     if (!isSelfClosing && _c.eat(">")) {
-        _ctx->elementStack.push(element);
+        if (!isVoid) {
+            _ctx->elementStack.push(element);
+        }
     }
 
     if (element->name == "partial") {

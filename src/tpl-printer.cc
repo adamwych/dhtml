@@ -1,9 +1,7 @@
 #include "tpl-printer.hh"
+#include "utils-html.hh"
 
 namespace dtml {
-static Vector<String> voidTags = {"area",  "base", "br",   "col",   "embed",  "hr",    "img",
-                                  "input", "link", "meta", "param", "source", "track", "wbr"};
-
 void TemplatePrinter::enablePrinting() {
     if (_disabledDepth > 0) {
         _disabledDepth--;
@@ -42,8 +40,7 @@ void TemplatePrinter::printElementSignature(const StringView &name,
     printElementAttributes(attributes);
 
     if (isSelfClosing) {
-        auto isVoidTag = std::find(voidTags.begin(), voidTags.end(), name) != voidTags.end();
-        if (isVoidTag) {
+        if (isVoidTag(name)) {
             raw("/>");
         } else {
             raw("></");
