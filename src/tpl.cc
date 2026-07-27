@@ -442,7 +442,10 @@ bool TemplateEvaluator::evaluatePartial(PartialElement *element) {
     // `as` makes the value available to both runtime JavaScript and TEL expressions.
     if (element->attributes.count("as") != 0) {
         auto as = element->attributes["as"];
-        _p.raw("<script>const ");
+        _p.raw("<script>");
+        if (_ctx->exprContext.globals.count(as) == 0) {
+            _p.raw("let ");
+        }
         _p.raw(as);
         _p.raw(" = ");
         _p.raw(srcJson);
